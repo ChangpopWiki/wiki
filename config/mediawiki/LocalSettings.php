@@ -512,11 +512,13 @@ $wgHooks['BeforePageDisplay'][] = function ( OutputPage &$out, Skin &$skin ) {
 
 # 통계용 추적 스크립트 삽입
 $wgHooks['BeforePageDisplay'][] = function( OutputPage $out, Skin $skin ) {
+    # Rybbit 리플레이에서 편집기(CodeMirror, VisualEditor)는 빈 상자로 남긴다.
     $out->addHeadItem( 'tracking_script', '
     <!-- Cloudflare Web Analytics -->
     <script defer src=\'https://static.cloudflareinsights.com/beacon.min.js\' data-cf-beacon=\'{"token": "0ff6e8c00e3d4514889772cd59e7c2ce"}\'></script>
     <!-- End Cloudflare Web Analytics -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="ef773a45-9fe1-4100-8a96-874d9bca2c74"></script>
+    <script defer src="/-/stats/script.js?siteId=11c070bbe079" data-replay-block-selector=".cm-editor, .CodeMirror, .ve-ce-surface"></script>
     ');
 };
 
