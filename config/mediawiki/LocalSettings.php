@@ -383,14 +383,14 @@ $wgEmbedVideoRequireConsent = false;
 
 define('GOOGLE_API_KEY', getenv('GOOGLE_API_KEY'));
 
-# 소스의 url은 호출 시 덮어쓸 수 없으므로 allowed urls는 '*'로 두고,
+# 정의된 소스는 url을 위키텍스트에서 바꿀 수 없으므로 allowed urls는 검사만 통과하도록 모두 허용([''])하고,
 # 파라미터는 URL에 인코딩 없이 그대로 들어가므로 param filters로 경로·쿼리 조작을 막음
 
 $wgExternalDataSources['시트'] = [
 	'url' => 'https://sheets.googleapis.com/v4/spreadsheets/1vMnt6hYO662kuluJkDTNkWUCKLEGmS6v3IY4932tKwM/values/$시트명$?key=' . GOOGLE_API_KEY,
 	'params' => ['시트명'],
 	'param filters' => ['시트명' => '/^[^\/?#&%]+$/'],
-	'allowed urls' => '*',
+	'allowed urls' => [''],
 	'format' => 'json',
 	'use jsonpath' => true,
 	'hidden' => true,
@@ -401,7 +401,7 @@ $wgExternalDataSources['유튜브'] = [
 	'url' => 'https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=$id$&key=' . GOOGLE_API_KEY,
 	'params' => ['id'],
 	'param filters' => ['id' => '/^[\w-]+$/'],
-	'allowed urls' => '*',
+	'allowed urls' => [''],
 	'format' => 'json',
 	'use jsonpath' => true,
 	'hidden' => true,
@@ -412,7 +412,7 @@ $wgExternalDataSources['유튜브채널'] = [
 	'url' => 'https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=$id$&key=' . GOOGLE_API_KEY,
 	'params' => ['id'],
 	'param filters' => ['id' => '/^[\w-]+$/'],
-	'allowed urls' => '*',
+	'allowed urls' => [''],
 	'format' => 'json',
 	'use jsonpath' => true,
 	'hidden' => true,
@@ -423,7 +423,7 @@ $wgExternalDataSources['틀데이터'] = [
 	'url' => $wgInternalServer . $wgScriptPath . '/api.php?action=templatedata&lang=ko&format=json&titles=$틀이름$',
 	'params' => ['틀이름'],
 	'param filters' => ['틀이름' => '/^[^&#]+$/'],
-	'allowed urls' => '*',
+	'allowed urls' => [''],
 	'format' => 'json',
 	'use jsonpath' => true,
 	'hidden' => true,
