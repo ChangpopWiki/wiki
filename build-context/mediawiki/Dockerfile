@@ -10,6 +10,9 @@ COPY --from=mediawiki /var/www/html /var/www/html
 # opcache-recommended.ini 복사 (FrankenPHP에서 opcache 설정 유지)
 COPY --from=mediawiki /usr/local/etc/php/conf.d/opcache-recommended.ini /usr/local/etc/php/conf.d/opcache-recommended.ini
 
+# PHP 오류는 페이지 대신 컨테이너 로그로
+RUN printf 'display_errors=Off\nlog_errors=On\n' > "$PHP_INI_DIR/conf.d/errors.ini"
+
 # 시스템 의존성 설치 (미디어위키 공식 이미지 Dockerfile 유지+확장)
 RUN set -eux; \
     apt-get update; \
