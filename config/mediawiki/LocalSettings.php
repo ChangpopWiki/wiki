@@ -264,6 +264,9 @@ $wgAutoConfirmCount = 1; # 1회 이상
 
 # --- 그 외 설정 ---
 
+# 1.47부터 Parsoid가 기본 파서지만, 코어 업그레이드와 파서 전환을 나눠 진행하기 위해 당분간 레거시 파서 유지
+$wgUseParsoidParser = false;
+
 # 성능 제한 변경
 $wgMaxArticleSize = 4096;
 $wgAPIMaxResultSize = $wgMaxArticleSize * 4096;
@@ -279,7 +282,6 @@ $wgAllowExternalImagesFrom = [
 
 # Sitemap REST API 활성화
 $wgSitemapApiConfig['enabled'] = true;
-$wgRestAPIAdditionalRouteFiles[] = 'includes/Rest/site.v1.json';
 
 # Sitemap 대상 이름공간 지정
 $wgSitemapNamespaces = [NS_MAIN, NS_PROJECT];
@@ -455,11 +457,6 @@ $wgCaptchaClass = 'QuestyCaptcha';
 $wgCaptchaQuestions = [
         "창팝과 관련된 아무 숫자나 입력해주세요" => explode(',', getenv('CAPTCHA_ANSWERS')),
 ];
-
-# -- CodeMirror --
-
-# 기본적으로 활성화
-$wgDefaultUserOptions['usecodemirror'] = true;
 
 # -- VisualEditor --
 

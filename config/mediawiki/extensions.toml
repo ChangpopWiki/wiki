@@ -1,7 +1,7 @@
 [config]
 ## 설치 시 사용할 기본 브랜치 이름입니다.
 ## 미디어위키의 버전 별 브랜치 이름은 1.45 -> "REL1_45" 와 같은 규칙을 가지고 있습니다.
-mediawiki_version = "REL1_46"
+mediawiki_version = "REL1_47"
 max_concurrent = 5
 
 ## 미디어위키 코어에 번들된 확장 중 활성화할 확장을 지정합니다.
@@ -12,6 +12,7 @@ max_concurrent = 5
 CategoryTree = {}
 Cite = {}
 CodeEditor = {}
+CodeMirror = {}
 ConfirmEdit = {}
 DiscussionTools = {}
 Echo = {}
@@ -50,7 +51,6 @@ Apiunto = {url = "https://github.com/StarCitizenTools/mediawiki-extensions-Apiun
 Cargo = {branch = "master"}
 Changpopwiki = {url = "https://github.com/Changpopwiki/extension"}
 CharInsert = {}
-CodeMirror = {}
 DataTransfer = {branch = "master"}
 Description2 = {}
 DISPLAYCAT = {url = "https://github.com/tesinormed/mediawiki-extensions-DISPLAYCAT.git"}

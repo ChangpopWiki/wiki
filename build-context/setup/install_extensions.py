@@ -53,7 +53,7 @@ def load_config(path: str = CONFIG_PATH) -> Config:
 
     cfg = raw.get("config", {})
     config = Config(
-        mediawiki_version  = cfg.get("mediawiki_version", "REL1_46"),
+        mediawiki_version  = cfg.get("mediawiki_version", "REL1_47"),
         max_concurrent     = cfg.get("max_concurrent", 5),
         extensions         = [InstallTarget(name=k, **v) for k, v in raw.get("extensions", {}).items()],
         skins              = [InstallTarget(name=k, **v) for k, v in raw.get("skins", {}).items()],

@@ -1,4 +1,4 @@
-FROM mediawiki:1.46-fpm-alpine AS mediawiki
+FROM mediawiki:1.47-fpm-alpine AS mediawiki
 
 FROM dunglas/frankenphp:1-php8.5
 
