@@ -458,6 +458,11 @@ $wgCaptchaQuestions = [
         "창팝과 관련된 아무 숫자나 입력해주세요" => explode(',', getenv('CAPTCHA_ANSWERS')),
 ];
 
+# -- CodeMirror --
+
+# 기본적으로 활성화
+$wgDefaultUserOptions['usecodemirror'] = true;
+
 # -- VisualEditor --
 
 # 비주얼 에디터 활성화 이름공간 추가
