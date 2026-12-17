@@ -543,6 +543,9 @@ function requireTurnstileIfNeeded( OutputPage $out, WebRequest $request, User $u
         return true;
     }
     
+    # 검증 폼을 띄우기 전 원래 요청의 메서드
+    $originalMethod = $request->getVal( 'turnstile-method' ) ?? ( $request->wasPosted() ? 'POST' : 'GET' );
+
     # Turnstile 검증
     if ( $request->wasPosted() && $request->getVal('cf-turnstile-response') ) {
         $response = $request->getVal('cf-turnstile-response');
@@ -565,15 +568,21 @@ function requireTurnstileIfNeeded( OutputPage $out, WebRequest $request, User $u
         if ( !empty( $result['success'] ) ) {
             $session->set( 'turnstile_passed', time() );
             $session->persist();
-            
+
+            # 원래 GET 요청을 POST로 넘기면 편집 화면이 저장 시도로 처리하므로 GET으로 다시 요청하게 함
+            if ( $originalMethod === 'GET' ) {
+                $out->redirect( $request->getFullRequestURL(), '303' );
+                return false;
+            }
+
             return true;
         }
     }
 
     # 기존 요청 데이터를 hidden 필드로 생성
-    $hiddenInputs = '';
+    $hiddenInputs = '<input type="hidden" name="turnstile-method" value="' . htmlspecialchars( $originalMethod ) . '">';
     foreach ( $request->getValues() as $name => $value ) {
-        if ( $name !== 'cf-turnstile-response' && is_scalar( $value ) ) {
+        if ( $name !== 'cf-turnstile-response' && $name !== 'turnstile-method' && is_scalar( $value ) ) {
             $hiddenInputs .= '<input type="hidden" name="' . htmlspecialchars( $name ) . '" value="' . htmlspecialchars( $value ) . '">';
         }
     }
