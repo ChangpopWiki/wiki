@@ -56,7 +56,7 @@ Description2 = {}
 DISPLAYCAT = {url = "https://github.com/tesinormed/mediawiki-extensions-DISPLAYCAT.git"}
 DisplayTitle = {}
 EmbedVideo = {url = "https://github.com/StarCitizenWiki/mediawiki-extensions-EmbedVideo", latest_tag = true}
-ExternalData = {branch = "3.7.2"}
+ExternalData = {branch = "3.7.3"}
 FloatingUI = {url = "https://github.com/StarCitizenTools/mediawiki-extensions-FloatingUI", latest_tag = true}
 Josa = {}
 PageForms = {branch = "master"}
